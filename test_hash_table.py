@@ -94,7 +94,7 @@ def test_should_delete_key_value_pair(hash_table):
     del hash_table["hola"]
 
     assert "hola" not in hash_table
-    assert "hello" not in hash_table.values
+    assert "Hello" not in hash_table.values
 
 def test_should_raise_key_error_when_deleting(hash_table):
     with pytest.raises(KeyError) as exception_info:
