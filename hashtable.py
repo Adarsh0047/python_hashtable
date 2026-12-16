@@ -1,19 +1,17 @@
-BLANK = sentinel("BLANK")
-
 class Hashtable:
     def __init__(self, capacity):
-        self.values = capacity * [BLANK]
+        self.pairs = capacity * [None]
     def __len__(self):
-        return len(self.values)
+        return len(self.pairs)
     def __setitem__(self, key, value):
         index = hash(key) % len(self)
-        self.values[index] = value
+        self.pairs[index] = (key, value)
     def __getitem__(self, key):
         index = hash(key) % len(self)
-        value = self.values[index]
-        if value is BLANK:
+        pair = self.pairs[index]
+        if pair is None:
             raise KeyError(key)
-        return value
+        return pair[1]
     def __contains__(self, key):
         try:
             self[key]
@@ -29,7 +27,10 @@ class Hashtable:
 
     def __delitem__(self, key):
         index = hash(key) % len(self)
-        if self.values[index] == BLANK:
+        if self.pairs[index] is None:
             raise KeyError(key)
         else:
-            self[index] = BLANK
+            self.pairs[index] = None
+
+    def items(self):
+        return [pair for pair in self.pairs if pair is not None]
